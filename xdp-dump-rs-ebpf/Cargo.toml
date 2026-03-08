@@ -1,0 +1,17 @@
+[package]
+name = "xdp-dump-rs-ebpf"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+aya-ebpf.workspace = true
+aya-log-ebpf = { workspace = true }
+network-types = "0.1.0"
+bytemuck = "1.25.0"
+
+[build-dependencies]
+which = { workspace = true }
+
+[[bin]]
+name = "xdp-dump-rs"
+path = "src/main.rs"

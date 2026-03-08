@@ -1,0 +1,41 @@
+[package]
+name = "xdp-dump-rs"
+version = "0.1.0"
+edition.workspace = true
+
+license.workspace = true
+
+[dependencies]
+anyhow = { workspace = true, default-features = true }
+aya = { workspace = true }
+aya-log = { workspace = true }
+env_logger = { workspace = true }
+libc = { workspace = true }
+log = { workspace = true }
+tokio = { workspace = true, features = [
+    "macros",
+    "rt",
+    "fs",
+    "rt-multi-thread",
+    "net",
+    "signal",
+] }
+clap = { workspace = true, features = ["derive", "help", "usage", "error-context"] }
+network-types = "0.1.0"
+bytemuck = { version = "1.25.0", features = ["bytemuck_derive", "derive", "min_const_generics", "zeroable_atomics", "zeroable_maybe_uninit", "zeroable_unwind_fn"] }
+bytemuck_derive = "1.10.2"
+pcap-file = "2.0.0"
+async-fs = "2.2.0"
+uuid = { version = "1.21.0", features = ["v4"] }
+pcap-file-tokio = "0.1.0"
+tokio-fs = "0.1.7"
+getifaddrs = "0.6.0"
+lazy_static = "1.5.0"
+[build-dependencies]
+anyhow = { workspace = true }
+aya-build = { workspace = true }
+cargo_metadata = { workspace = true }
+
+[[bin]]
+name = "xdp-dump-rs"
+path = "src/main.rs"
